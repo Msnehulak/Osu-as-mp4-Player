@@ -3,7 +3,7 @@ import time
 
 import numpy as np
 
-from . import map_generator
+from . import data_obj, map_generator
 
 THRESHOLD = 128
 
@@ -14,12 +14,12 @@ def ms_to_fps(ms):
     return 1000 / ms
 
 
-def main(vals, args):
+def main(args: data_obj.Args):
     mg = map_generator.MapGenerator()
 
-    width = vals["resolution"]["w"]
-    height = vals["resolution"]["h"]
-    fps = ms_to_fps(vals["offset"])
+    width = args.width
+    height = args.height
+    fps = args.offset
 
     cmd = [
         "ffmpeg",
@@ -47,9 +47,6 @@ def main(vals, args):
 
             frame = np.frombuffer(raw, np.uint8).reshape(height, width)
 
-            # 1 = světlý pixel (bílý), 0 = tmavý (černý)
             binary = (frame > THRESHOLD).astype(np.uint8)
 
             mg.process_frame(frame)
-
-            break
