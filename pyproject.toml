@@ -1,0 +1,12 @@
+[project]
+name = "osu-as-mp4-player"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "native-file-dialog>=1.0.4",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "opymapper>=0.1.0b9",
+    "rich>=15.0.0",
+    "tqdm>=4.70.1",
+]

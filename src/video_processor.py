@@ -15,11 +15,11 @@ def ms_to_fps(ms):
 
 
 def main(args: data_obj.Args):
-    mg = map_generator.MapGenerator()
+    mg = map_generator.MapGenerator(args)
 
     width = args.width
     height = args.height
-    fps = args.offset
+    fps = ms_to_fps(args.offset)
 
     cmd = [
         "ffmpeg",
@@ -29,15 +29,22 @@ def main(args: data_obj.Args):
         "-i",
         str(args.file),
         "-vf",
-        f"scale={width}:{height},fps={fps},format=gray",
+        f"scale={width}:{height},fps={fps}",
         "-pix_fmt",
-        "gray",
+        "rgb24",
         "-f",
         "rawvideo",
         "-",
     ]
 
-    frame_bytes = width * height  # gray = 1 kanál
+    frame_bytes = width * height * 3
+
+    PALETTE = np.array(
+        args.colors_pallet,
+        dtype=np.int16,
+    )
+
+    f = 0
 
     with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
         while True:
@@ -45,8 +52,15 @@ def main(args: data_obj.Args):
             if len(raw) < frame_bytes:
                 break
 
-            frame = np.frombuffer(raw, np.uint8).reshape(height, width)
+            # Tvar (height, width, 3)
+            frame = (
+                np.frombuffer(raw, np.uint8).reshape(height, width, 3).astype(np.int16)
+            )
 
-            binary = (frame > THRESHOLD).astype(np.uint8)
+            # Spočítá rozdíl vůči každé barvě z palety a vrátí 2D pole indexů (0, 1, 2...)
+            distances = np.sum(
+                (frame[:, :, None, :] - PALETTE[None, None, :, :]) ** 2, axis=-1
+            )
+            indexed_frame = np.argmin(distances, axis=-1).astype(np.uint8)
 
-            mg.process_frame(frame)
+            mg.process_frame(indexed_frame)

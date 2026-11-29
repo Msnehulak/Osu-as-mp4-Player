@@ -5,9 +5,9 @@ I will have solution for you in any time.
 
 ## Road Map
 - [X] Get user cfg (OD, AR, CS, use_hd, video file)
-- [ ] Convert osu args to target size, fps, colours
-- [ ] Load Video
-- [ ] loop in frames
+- [X] Convert osu args to target size, fps, colours
+- [X] Load Video
+- [X] loop in frames
     - [ ] form arry of frame create notes
     - [ ] convert notes next to each chader into one slider
 - [ ] generate opymapper

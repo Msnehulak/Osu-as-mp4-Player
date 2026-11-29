@@ -5,5 +5,8 @@
 *.osz
 !test_map.osz
 
+bad_apple.osz
 digest.txt
 vystup.mp4
+
+.venv/
