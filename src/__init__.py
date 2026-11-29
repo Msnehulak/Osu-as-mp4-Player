@@ -1,6 +1,6 @@
 import pprint
 
-from . import cli, data_obj, osu_math, video_processor
+from . import cli, data_obj, map_generator, osu_math, video_processor
 
 
 def main():

@@ -63,4 +63,10 @@ def main(args: data_obj.Args):
             )
             indexed_frame = np.argmin(distances, axis=-1).astype(np.uint8)
 
+            # indexed_frame je 2D pole (height, width) s hodnotami 0, 1, 2
             mg.process_frame(indexed_frame)
+
+            if f > 100:
+                break
+            f += 1
+    mg.save()

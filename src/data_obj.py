@@ -16,9 +16,8 @@ class Args:
 
     colors_pallet: list = field(
         default_factory=lambda: [
-            [100, 100, 100],
-            [255, 255, 255],
             [0, 0, 0],
+            [255, 255, 255],
         ]
     )
 
